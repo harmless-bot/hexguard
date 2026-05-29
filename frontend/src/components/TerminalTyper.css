@@ -1,0 +1,75 @@
+.terminal-typer {
+  background: #050505;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--glow-green), inset 0 0 60px rgba(0, 255, 136, 0.02);
+  font-family: var(--font-mono);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 10px var(--space-md);
+  background: #0a0a0a;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-red    { background: #ff5f57; }
+.dot-yellow { background: #febc2e; }
+.dot-green  { background: #28c840; }
+
+.terminal-title {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.terminal-body {
+  padding: var(--space-lg);
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.terminal-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  animation: fadeIn 0.1s ease;
+}
+
+.terminal-line--command .terminal-text { color: var(--accent-green); }
+.terminal-line--output  .terminal-text { color: #c8c8c8; }
+.terminal-line--success .terminal-text { color: var(--accent-cyan); }
+.terminal-line--warning .terminal-text { color: var(--accent-orange); }
+.terminal-line--error   .terminal-text { color: var(--accent-red); }
+.terminal-line--comment .terminal-text { color: var(--text-muted); }
+
+.terminal-prefix {
+  color: var(--accent-green);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.terminal-cursor {
+  color: var(--accent-green);
+  font-size: 13px;
+  animation: blink 1s step-end infinite;
+  margin-left: 1px;
+}
