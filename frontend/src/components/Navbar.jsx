@@ -1,94 +1,67 @@
-import { useState, useEffect } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
-import './Navbar.css'
+import { useContext } from 'react';
+import { NavLink } from 'react-router-dom';
+import { AppContext } from '../context/AppContext';
+import { Key, LogOut } from 'lucide-react';
 
-const NAV_LINKS = [
-  { path: '/',         label: 'Home',     shortcut: '01' },
-  { path: '/research', label: 'Research', shortcut: '02' },
-  { path: '/lab',      label: 'Lab',      shortcut: '03' },
-  { path: '/projects', label: 'Projects', shortcut: '04' },
-]
+const Navbar = () => {
+  const { setApiKey, apiProvider } = useContext(AppContext);
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const location = useLocation()
+  const handleLogout = () => {
+    setApiKey('');
+  };
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    setMenuOpen(false)
-  }, [location.pathname])
+  const navLinks = [
+    { name: 'Home', path: '/' },
+    { name: 'Research', path: '/research' },
+    { name: 'Lab', path: '/lab' },
+    { name: 'Visualizations', path: '/visualizations' },
+  ];
 
   return (
-    <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`} role="navigation" aria-label="Main navigation">
-      <div className="container navbar-inner">
-        {/* Brand */}
-        <NavLink to="/" className="navbar-brand">
-          <span className="brand-hex">[</span>
-          <span className="brand-name">HEX</span>
-          <span className="brand-accent">GUARD</span>
-          <span className="brand-hex">]</span>
-        </NavLink>
+    <nav className="border-b border-[#00ff88]/30 bg-[#0a0a0a]/80 backdrop-blur-md sticky top-0 z-40">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="flex items-center gap-2">
+          <span className="text-[#00ff88] font-bold tracking-widest text-lg">
+            {'>'} HEX_INJECT_RESEARCH
+          </span>
+        </div>
 
-        {/* Desktop nav */}
-        <ul className="navbar-links" role="list">
-          {NAV_LINKS.map(link => (
-            <li key={link.path}>
-              <NavLink
-                to={link.path}
-                end={link.path === '/'}
-                className={({ isActive }) => `nav-link ${isActive ? 'nav-link--active' : ''}`}
-              >
-                <span className="nav-shortcut">{link.shortcut}.</span>
-                {link.label}
-              </NavLink>
-            </li>
+        <div className="flex flex-wrap justify-center items-center gap-6">
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              className={({ isActive }) => 
+                `text-sm font-sans tracking-widest uppercase transition-colors hover:text-[#00d4ff] ${
+                  isActive ? 'text-[#00d4ff] border-b-2 border-[#00d4ff]' : 'text-gray-400'
+                }`
+              }
+            >
+              [{link.name}]
+            </NavLink>
           ))}
-        </ul>
-
-        {/* Status indicator */}
-        <div className="navbar-status">
-          <span className="status-dot" aria-hidden="true" />
-          <span className="status-text mono">SYSTEM ONLINE</span>
         </div>
 
-        {/* Mobile menu toggle */}
-        <button
-          className={`nav-toggle ${menuOpen ? 'nav-toggle--open' : ''}`}
-          onClick={() => setMenuOpen(o => !o)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={menuOpen}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className="flex items-center gap-3">
+          <div className="flex flex-col items-end mr-2">
+            <span className="text-[10px] text-gray-400 uppercase tracking-widest leading-none">PROVIDER</span>
+            <span className="text-xs text-[#00ff88] uppercase tracking-widest font-bold leading-tight">{apiProvider}</span>
+          </div>
+          <div className="flex items-center gap-2 px-3 py-1 bg-[#00ff88]/10 border border-[#00ff88]/50 rounded text-xs text-[#00ff88]">
+            <Key size={14} />
+            <span>SYSTEM ONLINE</span>
+          </div>
+          <button 
+            onClick={handleLogout}
+            className="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-500/10 rounded transition-colors"
+            title="Remove API Key"
+          >
+            <LogOut size={16} />
+          </button>
+        </div>
       </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="navbar-mobile">
-          <ul role="list">
-            {NAV_LINKS.map(link => (
-              <li key={link.path}>
-                <NavLink
-                  to={link.path}
-                  end={link.path === '/'}
-                  className={({ isActive }) => `nav-mobile-link ${isActive ? 'nav-mobile-link--active' : ''}`}
-                >
-                  <span className="nav-shortcut">{link.shortcut}.</span>
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </nav>
-  )
-}
+  );
+};
+
+export default Navbar;
