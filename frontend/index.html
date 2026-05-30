@@ -2,20 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/hex-icon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="HexGuard — AI Security Research Platform on Hexadecimal Prompt Injection Attacks. Interactive tools, full research paper, and real threat analysis." />
-    <meta name="keywords" content="prompt injection, hexadecimal encoding, LLM security, AI safety, hex attacks, jailbreak" />
-    <meta name="author" content="Divyanshu Rai" />
-    <meta property="og:title" content="HexGuard | Hexadecimal Prompt Injection Research" />
-    <meta property="og:description" content="Research platform for hexadecimal prompt injection attacks on LLMs. Interactive tools, visualizations, and full paper." />
-    <meta property="og:type" content="website" />
-    <title>HexGuard | Hex Prompt Injection Research</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <title>HEX_INJEC Research Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   </head>
-  <body>
+  <body class="bg-[#0a0a0a] text-green-500 font-mono antialiased overflow-x-hidden">
+    <!-- Scanline overlay -->
+    <div class="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+      <div class="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,3px_100%] z-50 pointer-events-none opacity-40"></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
