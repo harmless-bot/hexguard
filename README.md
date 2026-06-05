@@ -1,4 +1,4 @@
-# HEX_INJEC: Advanced AI Security Research Platform v2.0
+# HEX_INJEC
 
 > **Detect, analyze, and defend against hexadecimal prompt injection attacks on modern AI systems.**
 
